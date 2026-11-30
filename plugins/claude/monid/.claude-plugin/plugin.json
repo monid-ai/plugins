@@ -1,0 +1,21 @@
+{
+  "name": "monid",
+  "version": "2.5.1",
+  "description": "Live web data through one Monid account: web search and the text of web pages. Find an endpoint, see what it costs, and run it after you agree.",
+  "author": {
+    "name": "Monid",
+    "url": "https://monid.ai"
+  },
+  "homepage": "https://monid.ai",
+  "privacyPolicyUrl": "https://monid.ai/legal/privacy",
+  "repository": "https://github.com/monid-ai/plugins",
+  "license": "MIT",
+  "icon": "./assets/logo.png",
+  "keywords": [
+    "monid",
+    "data",
+    "search",
+    "web",
+    "mcp"
+  ]
+}
