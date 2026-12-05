@@ -1,0 +1,169 @@
+name: OpenClaw smoke
+
+# Tier 1 check for the @monid/monid OpenClaw plugin, published from plugins/monid.
+#
+# Every PR that touches the plugin: npm pack, install the tarball into a scratch
+# OPENCLAW_STATE_DIR on the pinned OpenClaw and on the latest release, and
+# assert with `openclaw plugins inspect --json` that it is enabled with all its
+# skills and its MCP server (scripts/smoke-openclaw.mjs). Then run the ClawHub
+# Plugin Inspector. Daily: the same install against latest only, so a new
+# OpenClaw release that breaks the plugin is caught before users report it,
+# plus a credential-free MCP `initialize` probe (scripts/probe-mcp-urls.sh).
+#
+# Needs no secrets, so fork PRs run it too. Sign-in and a paid agent run are
+# manual: see "Before a release: OpenClaw sign-in and agent run" in DISTRIBUTION.md.
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/monid/**'
+      - 'scripts/smoke-openclaw.mjs'
+      - 'scripts/probe-mcp-urls.sh'
+      - '.github/workflows/openclaw-smoke.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/monid/**'
+      - 'scripts/smoke-openclaw.mjs'
+      - 'scripts/probe-mcp-urls.sh'
+      - '.github/workflows/openclaw-smoke.yml'
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The event is part of the group so a push can't cancel the daily probe.
+concurrency:
+  group: openclaw-smoke-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Bump on purpose after a manual sign-in and agent run pass on the new release.
+  OPENCLAW_PINNED: '2026.12.2'
+  CLAWHUB_CLI: 'clawhub@0.27.0'
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      openclaw: ${{ steps.resolve.outputs.openclaw }}
+    steps:
+      - id: resolve
+        run: |
+          latest="$(npm view openclaw version)"
+          if [[ "${{ github.event_name }}" == "schedule" ]]; then
+            list="[\"$latest\"]"
+          elif [[ "$latest" == "$OPENCLAW_PINNED" ]]; then
+            list="[\"$OPENCLAW_PINNED\"]"
+          else
+            list="[\"$OPENCLAW_PINNED\", \"$latest\"]"
+          fi
+          echo "Pinned $OPENCLAW_PINNED, latest $latest -> $list"
+          echo "openclaw=$list" >> "$GITHUB_OUTPUT"
+
+  install:
+    name: Pack-install on OpenClaw ${{ matrix.openclaw }}
+    needs: versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        openclaw: ${{ fromJSON(needs.versions.outputs.openclaw) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          # OpenClaw 2026.12.2 wants 24.22.1+; the smoke script fails on older.
+          node-version: '24.x'
+          check-latest: true
+      - uses: actions/cache@v4
+        id: cache-openclaw
+        with:
+          path: ${{ runner.temp }}/openclaw
+          key: openclaw-${{ matrix.openclaw }}-${{ runner.os }}-${{ runner.arch }}
+      - name: Install OpenClaw ${{ matrix.openclaw }}
+        if: steps.cache-openclaw.outputs.cache-hit != 'true'
+        env:
+          OPENCLAW_VERSION: ${{ matrix.openclaw }}
+        run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/openclaw" "openclaw@$OPENCLAW_VERSION"
+      - name: Pack, install and inspect
+        env:
+          OPENCLAW_BIN: ${{ runner.temp }}/openclaw/node_modules/.bin/openclaw
+          SMOKE_OUT: ${{ runner.temp }}/smoke-out
+        run: node scripts/smoke-openclaw.mjs monid
+      - name: Upload inspect output
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openclaw-smoke-${{ matrix.openclaw }}
+          path: ${{ runner.temp }}/smoke-out
+          if-no-files-found: ignore
+
+  inspector:
+    name: ClawHub Plugin Inspector
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          check-latest: true
+      - name: clawhub package validate plugins/monid
+        run: |
+          npx -y "$CLAWHUB_CLI" package validate plugins/monid --out "$RUNNER_TEMP/inspector" --json > "$RUNNER_TEMP/inspector.json"
+          # shellcheck disable=SC2016 # ${...} below is JavaScript, not shell
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const s = r.summary ?? {};
+            console.log(`Plugin Inspector: ${r.status} against OpenClaw ${r.targetOpenClaw?.version}; breakages ${s.breakageCount}, warnings ${s.warningCount}`);
+            for (const i of r.issues ?? []) console.log(`::warning::${i.code ?? i.id}: ${i.message ?? i.title ?? JSON.stringify(i)}`);
+            if (r.status !== "pass" || s.breakageCount || s.warningCount) process.exit(1);
+          ' "$RUNNER_TEMP/inspector.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plugin-inspector-report
+          path: ${{ runner.temp }}/inspector
+          if-no-files-found: ignore
+
+  mcp-probe:
+    name: MCP URL liveness
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/probe-mcp-urls.sh
+
+  alert:
+    name: Open or update the failure issue
+    needs: [versions, install, mcp-probe]
+    if: always() && github.event_name == 'schedule' && (needs.versions.result == 'failure' || needs.install.result == 'failure' || needs.mcp-probe.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="OpenClaw smoke failing on schedule"
+          body="The daily OpenClaw smoke failed (versions: ${{ needs.versions.result }}, install: ${{ needs.install.result }}, MCP probe: ${{ needs.mcp-probe.result }}). Run: $RUN_URL"
+          existing="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing" ]]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

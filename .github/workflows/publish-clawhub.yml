@@ -1,22 +1,29 @@
 name: publish-clawhub
 
-# Publishes the Monid skill to ClawHub (clawhub.ai/monid/skills/monid).
+# Publishes plugins/monid to ClawHub twice from the same tree: the Monid skill
+# (clawhub.ai/monid/skills/monid) and the @monid/monid OpenClaw plugin
+# package, which declares that skill plus the hosted MCP server.
+#
+# Reusable workflows are pinned to a ClawHub release tag. openclaw/clawhub has
+# no floating major tag (there is no `v1`), and its docs say never to publish
+# from `@main`. Bump the tag deliberately.
 #
 # Publishes are content-fingerprinted upstream: a run whose SKILL.md is
 # unchanged reports "already synced" and creates no version. That makes it
 # safe to run on every release without generating spurious patch versions.
 #
-# Deliberately NOT passing `categories` or `topics`. Supplying either
-# suspends the unchanged-skill skip and publishes a new patch version of
-# every skill in the run, including ones whose files did not change. Set
-# them once from the skill's settings page on ClawHub instead.
+# The skill jobs deliberately pass no `categories` or `topics`. Supplying
+# either suspends the unchanged-skill skip and publishes a new patch version
+# of every skill in the run. Set them once with `clawhub skill publish
+# --categories --topics` or from the skill's settings page; a publish that
+# omits them keeps the stored values.
 
 on:
   release:
     types: [published]
   pull_request:
     paths:
-      - 'plugins/*/skills/**'
+      - 'plugins/monid/**'
       - '.github/workflows/publish-clawhub.yml'
   workflow_dispatch:
     inputs:
@@ -31,8 +38,12 @@ permissions:
 jobs:
   # Pull requests preview only — never publish from an untrusted ref.
   dry-run:
-    if: github.event_name == 'pull_request'
-    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v1
+    # Fork PRs get no OIDC token, which the reusable workflow requires even for dry runs.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v0.27.0
     with:
       root: plugins/monid/skills
       owner: monid
@@ -40,10 +51,58 @@ jobs:
 
   publish:
     if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
-    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/skill-publish.yml@v0.27.0
     with:
       root: plugins/monid/skills
       owner: monid
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+    secrets:
+      clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}
+
+  # The OpenClaw plugin category lives in openclaw.plugin.json; the workflow's
+  # `categories` input is ignored for plugins. Plugin versions are not
+  # content-fingerprinted: a release whose version is already on ClawHub is
+  # rejected, so bump with scripts/bump-version.mjs before every release.
+  # Topics are the #hashtag filters on ClawHub: at most 5, none of the
+  # reserved words (official, verified, featured, ...).
+  plugin-dry-run:
+    # Fork PRs get no OIDC token, which the reusable workflow requires even for dry runs.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # package-publish.yml requests actions: read; a reusable workflow can't
+    # get more than its caller grants.
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/package-publish.yml@v0.27.0
+    with:
+      source_path: plugins/monid
+      owner: monid
+      topics: web-scraping,data-enrichment,social-media,lead-generation,mcp
+      dry_run: true
+
+  # Same triggers as the skill, so one release ships the skill and the plugin
+  # at one version. Keep CLAWHUB_TOKEN even after
+  # `clawhub package trusted-publisher set @monid/monid --repository monid-ai/plugins --workflow-filename publish-clawhub.yml`:
+  # at v0.27.0, package-publish.yml accepts a tokenless publish only on
+  # workflow_dispatch (a release run still needs the token), and
+  # skill-publish.yml needs the token for every real publish.
+  plugin-publish:
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    # package-publish.yml requests actions: read; a reusable workflow can't
+    # get more than its caller grants.
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: openclaw/clawhub/.github/workflows/package-publish.yml@v0.27.0
+    with:
+      source_path: plugins/monid
+      owner: monid
+      topics: web-scraping,data-enrichment,social-media,lead-generation,mcp
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
     secrets:
       clawhub_token: ${{ secrets.CLAWHUB_TOKEN }}

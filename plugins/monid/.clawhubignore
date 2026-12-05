@@ -1,0 +1,5 @@
+# ClawHub accepts one bundle manifest per publish (clawhub CLI 0.27.0).
+# .codex-plugin/plugin.json is the one OpenClaw reads; hide the other clients' manifests.
+.claude-plugin/
+.cursor-plugin/
+reports/

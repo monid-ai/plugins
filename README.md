@@ -27,6 +27,14 @@ Auto-detects every agent installed on your machine and installs to all of them.
 
 Open **Customize** in the sidebar and search for `monid`, or install from the [Cursor Marketplace](https://cursor.com/marketplace).
 
+### OpenClaw
+
+```bash
+openclaw plugins install clawhub:@monid/monid
+```
+
+Then sign in from Control UI (**Settings → Plugins → Monid → Sign in**) or with `openclaw mcp login monid`. Published to [ClawHub](https://clawhub.ai) as `@monid/monid` from [`plugins/monid`](plugins/monid), the same tree every other client installs.
+
 ### No install — MCP only
 
 Add this as a custom MCP server / connector in any MCP-capable client (ChatGPT, Claude.ai, Cursor, VS Code):
@@ -54,7 +62,7 @@ The bundled [`monid` skill](plugins/monid/skills/monid/SKILL.md) detects which t
 
 ### MCP tools
 
-`monid_discover` · `monid_inspect` · `monid_run` · `monid_get_run` · `monid_stop_run` · `monid_list_runs` · `monid_balance` · `monid_list_workspaces` · `monid_list_resources` · `monid_get_resource` · `monid_get_resource_external` · `monid_list_resource_events` · `monid_release_resource`
+`monid_discover` · `monid_inspect` · `monid_run` · `monid_get_run` · `monid_stop_run` · `monid_list_runs` · `monid_balance` · `monid_topup` · `monid_promo_codes` · `monid_redeem_promo_code` · `monid_list_workspaces` · `monid_list_resources` · `monid_get_resource` · `monid_get_resource_external` · `monid_list_resource_events` · `monid_release_resource` · `monid_feedback` · `monid_dispute`
 
 Discovery and inspection are free. Only `monid_run` spends workspace balance.
 
@@ -68,9 +76,15 @@ Discovery and inspection are free. Only `monid_run` spends workspace balance.
 plugins/monid/
 ├── plugin.json                   Agent Plugins 1.0.0 manifest (Cursor, npx plugins)
 ├── .claude-plugin/plugin.json    Claude Code plugin manifest
+├── .codex-plugin/plugin.json     OpenClaw sign-in: inlines the MCP server with auth "oauth"
+├── openclaw.plugin.json          OpenClaw manifest: category, skills, OAuth MCP server
+├── package.json                  ClawHub package name (@monid/monid) and version
 ├── mcp.json                      Remote MCP server (streamable-http)
-├── skills/monid/SKILL.md         Transport-aware agent skill
-└── assets/logo.svg
+├── skills/monid/SKILL.md         The one transport-aware skill, shared by every client
+├── assets/logo.svg
+└── assets/icon.png               512×512 ClawHub icon (ClawHub ignores manifest icon URLs)
+plugins/claude/monid/             Claude directory package (curated /claude/v1; source of truth is monid-services)
+scripts/bump-version.mjs          Bumps every version field in one step
 scripts/check-versions.mjs        Version + manifest consistency guard
 ```
 
@@ -105,7 +119,7 @@ It fails the build if any manifest, marketplace entry, or skill version disagree
 
 ```bash
 # 1. Edit SKILL.md and/or mcp.json, then:
-node scripts/bump-version.mjs 1.1.0   # updates all 5 places + mirrors .mcp.json
+node scripts/bump-version.mjs 1.1.0   # updates all 8 places + mirrors .mcp.json
 node scripts/check-versions.mjs
 npx plugins discover .                # must print "1 skill, mcp"
 git commit -am "..." && git push
@@ -113,7 +127,7 @@ git commit -am "..." && git push
 
 Claude Code and `npx plugins` pick it up on the next refresh; Cursor re-indexes via Auto Refresh.
 
-Then re-upload `SKILL.md` to [ClawHub](https://clawhub.ai/monid/skills/monid) — it is the only channel that does not update itself — and update the row in [the distribution database](https://app.notion.com/p/3cd3fb3d4dd280d3b71fd06471787154).
+Then publish a GitHub release: `publish-clawhub.yml` pushes the skill and the `@monid/monid` plugin to [ClawHub](https://clawhub.ai/monid/skills/monid). Update the row in [the distribution database](https://app.notion.com/p/3cd3fb3d4dd280d3b71fd06471787154).
 
 ---
 
