@@ -33,14 +33,16 @@ research on Monid's free social data:
 - `reverse-blog`: turns real Reddit questions into an article that answer
   engines like ChatGPT and Google AI Overviews can quote.
 
-They need a shell with the Monid CLI and `jq`, and they write their results to
-an `opengrowth/` folder in your project.
+They call Monid through the plugin's sign-in when it is connected, and fall
+back to the Monid CLI and `jq` when it is not. They write their results to an
+`opengrowth/` folder in your project.
 
 ## Data it sends
 
-The plugin installs no background service. The `monid` skill works through the
-MCP server; the growth skills run a small script (`scripts/get.sh`) that calls
-the Monid CLI and saves each answer under `opengrowth/raw/`. When your agent
+The plugin installs no background service. All five skills work through the
+MCP server when you are signed in. Without it, the growth skills run a small
+script (`scripts/get.sh`) that calls the Monid CLI. Either way they save each
+answer under `opengrowth/raw/`. When your agent
 uses the plugin, it sends these to Monid at `https://mcp.monid.ai/v1` (or the
 Monid API, through the CLI):
 
@@ -62,8 +64,8 @@ password or an API key into the agent. See the privacy policy below.
 - **Cursor:** install `monid` from the Cursor Marketplace, then sign in when
   Cursor asks.
 - **Any Agent Plugins client:** `npx plugins add monid-ai/plugins`.
-- **OpenClaw** (tested on 2026.12.2): `openclaw plugins install clawhub:@monid/monid`,
-  then sign in from Control UI (**Settings → Plugins → Monid → Sign in**) or
+- **OpenClaw** (tested on 2026.12.2 and 2026.12.8): `openclaw plugins install clawhub:@monid/monid`
+  (add `--accept-capabilities` when installing from a script), then sign in from Control UI (**Settings → Plugins → Monid → Sign in**) or
   with `openclaw mcp login monid`. OpenClaw 2026.12.2 wants Node 24.22.1+ or
   26.12.1+.
 
