@@ -5,10 +5,12 @@
  *   node scripts/bump-version.mjs 1.1.0
  *   node scripts/bump-version.mjs 1.1.0 --plugin monid
  *
- * The version lives in five files. Editing them by hand is the failure mode
- * this repo is most likely to hit: miss one and check-versions.mjs fails the
- * build; miss the whole bump and Claude Code and Cursor keep serving the old
- * plugin while the push looks successful.
+ * The version lives in five files, eight when the plugin also ships to
+ * OpenClaw (.codex-plugin/plugin.json, openclaw.plugin.json, package.json). Editing them by hand is
+ * the failure mode this repo is most likely to hit: miss one and
+ * check-versions.mjs fails the build; miss the whole bump and Claude Code,
+ * Cursor and OpenClaw keep serving the old plugin while the push looks
+ * successful.
  *
  * Also mirrors mcp.json to .mcp.json, which must stay identical.
  */
@@ -66,8 +68,9 @@ if (!plugins.length) {
 for (const { name, source } of plugins) {
   const dir = join(ROOT, source.replace(/^\.\//, ''));
 
-  // Agent Plugins root manifest + Claude Code manifest
-  for (const rel of ['plugin.json', '.claude-plugin/plugin.json']) {
+  // Agent Plugins root manifest, Claude Code manifest, and the OpenClaw
+  // manifest + package.json that ClawHub publishes as @monid/<name>.
+  for (const rel of ['plugin.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json', 'openclaw.plugin.json', 'package.json']) {
     const p = join(dir, rel);
     if (!existsSync(p)) continue;
     const m = readJson(p);

@@ -1,0 +1,16 @@
+# ClawHub accepts one bundle manifest per publish (clawhub CLI 0.27.0).
+# .codex-plugin/plugin.json is the one OpenClaw reads; hide the other clients' manifests.
+.claude-plugin/
+.cursor-plugin/
+reports/
+# Claude Code, Cursor and Agent Plugins only: OpenClaw reads the Codex manifest
+# (which inlines the MCP server) and assets/icon.png, so the marketplace icons,
+# logos and the Agent Plugins MCP files stay out of the upload. Keep the root
+# plugin.json in it: without that file the clawhub CLI no longer treats the
+# folder as a bundle (it fails asking for openclaw.compat.pluginApi).
+assets/icon.jpg
+assets/icon-light.jpg
+assets/logo.svg
+assets/mark.svg
+mcp.json
+.mcp.json
