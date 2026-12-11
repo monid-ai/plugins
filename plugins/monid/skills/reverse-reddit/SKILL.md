@@ -17,7 +17,7 @@ A product goes in. Out come 5 threads worth answering and a drafted reply for ea
 
 Make every call through [Monid](https://monid.ai), in one of two ways:
 
-- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`. Reuse a saved file only for the same request made in the last 24 hours; otherwise call again.
+- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. `monid_inspect` is free and not counted. Saving answers is optional on this path; if you save one to `opengrowth/raw/<name>.json`, reuse it only for the same request made in the last 24 hours.
 - **Otherwise, the Monid CLI** and `jq`. Check with `NO_COLOR=1 monid keys list`.
   - No CLI: ask, then `npm install -g @monid-ai/cli@latest`.
   - No key: the user makes one at https://app.monid.ai/access/api-keys and runs `monid keys add -k <key> -l main` in their own terminal. Never ask for it in chat.
@@ -51,7 +51,7 @@ The product and who it is for, who is posting (founder, employee), and that Redd
 
 1. **Search.** 4 searches: the problem, a recommendation, a rival's alternative, a complaint. `sft /free/reddit/search`, `{"query": "...", "limit": 10, "postedWithin": "this-month"}`. Reddit matches only posts with **every** word, so use 2 or 3 keywords (`apify alternative`), never a sentence. Also 2 full questions on `tinyfish /free/search` (free, separate limit), `{"query": "...", "include_domains": "reddit.com"}`, to find threads that already rank. Keep URLs with `/comments/`.
 
-2. **Pick 5** where someone is asking for what the product does, not just using the same keyword. Prefer recent threads, and ones found in web search.
+2. **Pick 5** where someone is asking for what the product does, not just using the same keyword. Fewer is fine: say how many qualified and offer to widen to `this-year` or the full run. Skip threads that look like a vendor promoting itself. Prefer recent threads, and ones found in web search.
 
 3. **Read the replies.** `sft /free/reddit/comments`, `{"post": "<url>", "limit": 25}`. Ignore AutoModerator. Drop threads that already have a good answer.
 
