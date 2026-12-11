@@ -17,12 +17,12 @@ A brand and a niche go in. Out come who posts about the brand on TikTok, which h
 
 Make every call through [Monid](https://monid.ai), in one of two ways:
 
-- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`, and reuse a saved file instead of calling again.
+- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`. Reuse a saved file only for the same request made in the last 24 hours; otherwise call again.
 - **Otherwise, the Monid CLI** and `jq`. Check with `NO_COLOR=1 monid keys list`.
   - No CLI: ask, then `npm install -g @monid-ai/cli@latest`.
   - No key: the user makes one at https://app.monid.ai/access/api-keys and runs `monid keys add -k <key> -l main` in their own terminal. Never ask for it in chat.
 
-  Make every call with the script in this skill's folder. It saves answers to `opengrowth/raw/<name>.json`, so a repeat is free:
+  Make every call with the script in this skill's folder. It saves answers to `opengrowth/raw/<name>.json` and reuses one only for the same request within 24 hours (`FRESH=1` in front always calls again):
 
   ```bash
   bash <skill>/scripts/get.sh <provider> <endpoint> '<json>' <name>
@@ -48,7 +48,7 @@ The brand, the user's product and niche, and the language and follower limit (de
 
 3. **Read 3 hooks**, from the most viewed on-topic videos by different creators. `sft /free/tiktok/transcript`, `{"video": "<url>"}`. Note the first sentence, the format, when the product comes up and the call to action. You cannot see the video, so mark visual guesses. Three videos are examples, not a trend.
 
-4. **List the creators.** Everyone on-topic from step 1, up to 100, minus the brand, rivals and shops. Sort by fit, then views. Fewer is fine; do not pad.
+4. **List the creators.** Everyone on-topic from step 1, up to 100, minus the brand, rivals and shops. Sort by fit, then views. Fewer is fine; do not pad. Follower counts are known only for those looked up in step 5: drop anyone over the follower limit, and leave `followers` empty for the rest so the user knows the limit is unchecked.
 
 5. **Look up the top 3.** `sft /free/tiktok/profile`, `{"handle": "..."}`, for `followers` and `bio`. Use an email only if it is in the bio. Skip anyone who appears to be under 18.
 

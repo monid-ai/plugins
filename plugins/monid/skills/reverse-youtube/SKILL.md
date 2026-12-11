@@ -17,12 +17,12 @@ A niche goes in. Out come 3 videos that beat their channel's usual views, why th
 
 Make every call through [Monid](https://monid.ai), in one of two ways:
 
-- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`, and reuse a saved file instead of calling again.
+- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`. Reuse a saved file only for the same request made in the last 24 hours; otherwise call again.
 - **Otherwise, the Monid CLI** and `jq`. Check with `NO_COLOR=1 monid keys list`.
   - No CLI: ask, then `npm install -g @monid-ai/cli@latest`.
   - No key: the user makes one at https://app.monid.ai/access/api-keys and runs `monid keys add -k <key> -l main` in their own terminal. Never ask for it in chat.
 
-  Make every call with the script in this skill's folder. It saves answers to `opengrowth/raw/<name>.json`, so a repeat is free:
+  Make every call with the script in this skill's folder. It saves answers to `opengrowth/raw/<name>.json` and reuses one only for the same request within 24 hours (`FRESH=1` in front always calls again):
 
   ```bash
   bash <skill>/scripts/get.sh <provider> <endpoint> '<json>' <name>
@@ -44,7 +44,7 @@ The niche, who the videos are for, and long-form or Shorts (default long-form).
 
 1. **Search.** 2 phrasings a viewer would type. `sft /free/youtube/search`, `{"query": "...", "limit": 10}`. Returns `videos[]` with `url, title, channel{id,name}, views, durationSeconds, postedAt`. Long-form is over 180 seconds. Prefer the last 12 months. `postedAt` can be null: say the age is unknown.
 
-2. **Score 3 videos**, the most viewed from 3 different channels whose title is about the niche. Skip general videos, even with more views. `sft /free/youtube/channel-videos`, `{"channel": "<channel id>", "limit": 10}`. Score = views divided by the median views of the channel's other videos of the same format, leaving out any under 3 days old. Use code. Under 5 videos to compare: no score. Give the age too, since older videos had longer to collect views.
+2. **Score 3 videos**, the most viewed from 3 different channels whose title is about the niche. Skip general videos, even with more views. `sft /free/youtube/channel-videos`, `{"channel": "<channel id>", "limit": 10}`. Score = views divided by the median views of the channel's other videos of the same format, leaving out any under 3 days old. Use code. Under 5 videos to compare: no score. Give the age too, since older videos had longer to collect views. Call a video an outperformer only if it scores above 1; if none of the 3 do, say so and score the next on-topic channel instead of padding.
 
 3. **Read the hooks.** `sft /free/youtube/transcript`, `{"video": "<url>"}`, `segments[]` under 30000 ms. Note the first sentence, its type (result first, question, story, contrarian, demo) and when it starts to pay off. There is no picture, so do not describe visuals.
 

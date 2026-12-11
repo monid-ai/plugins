@@ -17,12 +17,12 @@ A product goes in. Out come 5 threads worth answering and a drafted reply for ea
 
 Make every call through [Monid](https://monid.ai), in one of two ways:
 
-- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`, and reuse a saved file instead of calling again.
+- **Monid MCP tools connected** (`monid_run` is available, for example after signing in to the Monid plugin): use them, no CLI or key needed. Call `monid_run` with `provider`, `endpoint` and the step's JSON as `input.body`; for a call marked `Q=1`, pass the JSON as `input.queryParams` instead. Pass `maxCost: 0` on free calls. Save each answer's `output` to `opengrowth/raw/<name>.json`. Reuse a saved file only for the same request made in the last 24 hours; otherwise call again.
 - **Otherwise, the Monid CLI** and `jq`. Check with `NO_COLOR=1 monid keys list`.
   - No CLI: ask, then `npm install -g @monid-ai/cli@latest`.
   - No key: the user makes one at https://app.monid.ai/access/api-keys and runs `monid keys add -k <key> -l main` in their own terminal. Never ask for it in chat.
 
-  Make every call with the script in this skill's folder. It saves answers to `opengrowth/raw/<name>.json`, so a repeat is free:
+  Make every call with the script in this skill's folder. It saves answers to `opengrowth/raw/<name>.json` and reuses one only for the same request within 24 hours (`FRESH=1` in front always calls again):
 
   ```bash
   bash <skill>/scripts/get.sh <provider> <endpoint> '<json>' <name>
