@@ -87,9 +87,9 @@ Eighteen tools are available. Discovery, inspection and the account tools are **
 ```jsonc
 {
   "provider": "apify",
-  "endpoint": "/trudax/reddit-scraper-lite",
+  "endpoint": "/apidojo/tweet-scraper",
   "input": {
-    "body":        { "searches": ["AI agents"], "maxItems": 10 },
+    "body":        { "searchTerms": ["AI agents"], "maxItems": 10 },
     "queryParams": { "limit": 10 },
     "pathParams":  { "userId": "12345" }
   }
@@ -380,7 +380,7 @@ Both are free and go straight to the Monid team.
 5. **Approve the spend once, up front** (§7). State endpoint, input and expected cost before the first paid run of a task; stay within the budget the user approved.
 6. **Confirm before `monid_release_resource`.** It is irreversible; name the resource and get an explicit yes.
 7. **Never handle the user's API key.** The user runs `monid keys add` themselves (§3.2).
-8. **Keep discovery queries short.** Noun phrases work best ("reddit posts", "amazon product prices"). Decompose multi-source tasks and handle each independently.
+8. **Keep discovery queries short.** Noun phrases work best ("twitter posts", "amazon product prices"). Decompose multi-source tasks and handle each independently.
 9. **Fire and poll for interactive work.** Poll every 5–10 seconds rather than blocking.
 10. **Save large results to a file** (`-o`) when you have a shell — protect the context window.
 11. **Start with conservative limits** (5–10). See §7.
