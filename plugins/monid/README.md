@@ -19,10 +19,30 @@ workspace. When the agent has a shell but no MCP connection, the skill can use
 the Monid CLI (`@monid-ai/cli`) instead; you install it and add its API key
 yourself.
 
+### Growth skills
+
+Four [OpenGrowth](https://github.com/monid-ai/opengrowth) skills run marketing
+research on Monid's free social data:
+
+- `reverse-reddit`: finds the Reddit threads asking for what you sell, reads
+  each subreddit's rules, and drafts replies that follow them. Never posts.
+- `reverse-ugc`: shows which creators post about a brand on TikTok and builds a
+  creator list for your own UGC program. Never sends messages.
+- `reverse-youtube`: finds the videos beating their channel's average in your
+  niche, breaks down their hooks, and mines the comments for video ideas.
+- `reverse-blog`: turns real Reddit questions into an article that answer
+  engines like ChatGPT and Google AI Overviews can quote.
+
+They need a shell with the Monid CLI and `jq`, and they write their results to
+an `opengrowth/` folder in your project.
+
 ## Data it sends
 
-The plugin runs no code on your computer. When your agent uses it, the agent
-sends these to Monid at `https://mcp.monid.ai/v1`:
+The plugin installs no background service. The `monid` skill works through the
+MCP server; the growth skills run a small script (`scripts/get.sh`) that calls
+the Monid CLI and saves each answer under `opengrowth/raw/`. When your agent
+uses the plugin, it sends these to Monid at `https://mcp.monid.ai/v1` (or the
+Monid API, through the CLI):
 
 - your catalog searches, and the endpoint and input chosen for a run, such as
   a search query, a profile handle, or a page address;
