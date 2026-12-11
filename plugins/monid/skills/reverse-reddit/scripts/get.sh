@@ -16,7 +16,7 @@ for try in 1 2; do
   : > "$run"; code=
   if monid run -p "$1" -e "$2" "$flag" "$3" -w 60 --save "$run" > "$dir/$4.log" 2>&1 \
      && jq -e '.providerResponse.data // .output // empty' "$run" > "$tmp"; then
-    printf '%s' "$key" > "$req" && mv -f "$tmp" "$out" && { echo "ok $4"; exit 0; }
+    rm -f "$req"; mv -f "$tmp" "$out" && printf '%s' "$key" > "$req" && { echo "ok $4"; exit 0; }
     echo "FAILED $4: could not save the answer"; exit 1
   fi
   code="$(jq -r '.providerResponse.httpStatus // empty' "$run" 2>/dev/null)"

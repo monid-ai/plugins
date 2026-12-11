@@ -41,8 +41,8 @@ back to the Monid CLI and `jq` when it is not. They write their results to an
 
 The plugin installs no background service. All five skills work through the
 MCP server when you are signed in. Without it, the growth skills run a small
-script (`scripts/get.sh`) that calls the Monid CLI. Either way they save each
-answer under `opengrowth/raw/`. When your agent
+script (`scripts/get.sh`) that calls the Monid CLI and saves each answer under
+`opengrowth/raw/`; through the MCP server, saving answers is optional. When your agent
 uses the plugin, it sends these to Monid at `https://mcp.monid.ai/v1` (or the
 Monid API, through the CLI):
 
