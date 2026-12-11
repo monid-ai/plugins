@@ -68,6 +68,8 @@ password or an API key into the agent. See the privacy policy below.
   26.12.1+.
 
 You choose the Monid workspace during sign-in. No API key is needed for MCP.
+New Monid accounts start with $1 in free credit, no card required; top up
+anytime at https://app.monid.ai.
 
 ## Support
 
