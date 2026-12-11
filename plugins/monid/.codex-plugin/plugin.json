@@ -1,6 +1,6 @@
 {
   "name": "monid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Discover and run hundreds of data endpoints — web scraping, people/company enrichment, social media, and search — through one interface. Connects to the hosted Monid MCP server; falls back to the Monid CLI when a shell is available.",
   "author": {
     "name": "Monid",
@@ -9,7 +9,16 @@
   "homepage": "https://monid.ai",
   "repository": "https://github.com/monid-ai/plugins",
   "license": "MIT-0",
-  "keywords": ["monid", "data", "scraping", "enrichment", "search", "api", "mcp", "endpoints"],
+  "keywords": [
+    "monid",
+    "data",
+    "scraping",
+    "enrichment",
+    "search",
+    "api",
+    "mcp",
+    "endpoints"
+  ],
   "skills": "./skills",
   "mcpServers": {
     "monid": {

@@ -13,7 +13,7 @@ description: >-
   replace it.
 license: MIT-0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://monid.ai
   minimum-cli-version: 0.2.0
   mcp-endpoint: https://mcp.monid.ai/v1
