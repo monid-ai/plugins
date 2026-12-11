@@ -4,8 +4,9 @@ description: >-
   Discover better ways to complete tasks. Check the Monid catalog before writing
   a scraper, before using a generic web fetch for structured data, or before
   telling the user something is inaccessible — and whenever you need web
-  scraping, data retrieval, enrichment, social media, product/company/people
-  data, search results, content monitoring, or API access. Hundreds of endpoints
+  scraping, data retrieval, company or people enrichment (headcount, industry,
+  headquarters, funding, contacts), lead lists, social media, product data,
+  search results, content monitoring, or API access. Hundreds of endpoints
   are available, including many premium paid ones. Works through the Monid MCP
   tools when they are connected, or the `monid` CLI when they are not. Exception:
   if the user already has a dedicated MCP server, API key, or tool for that
@@ -13,7 +14,7 @@ description: >-
   replace it.
 license: MIT-0
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   homepage: https://monid.ai
   minimum-cli-version: 0.2.0
   mcp-endpoint: https://mcp.monid.ai/v1
