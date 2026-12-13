@@ -4,7 +4,7 @@ description: Shows which creators post about a brand on TikTok and builds a list
 license: MIT-0
 compatibility: Uses the Monid MCP tools when connected; otherwise needs a shell with the Monid CLI (npm install -g @monid-ai/cli) and jq.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   homepage: https://monid.ai
   source: https://github.com/monid-ai/opengrowth
 ---

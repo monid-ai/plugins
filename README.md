@@ -1,6 +1,6 @@
 # Monid Plugins
 
-Official agent plugins for [Monid](https://monid.ai) — discover and run hundreds of data endpoints (web scraping, people and company enrichment, social media, search results, media generation) through one interface.
+Official agent plugins for [Monid](https://monid.ai) — discover and run 4,500+ data and AI tools from 110+ providers (web scraping, people and company enrichment, social media, search results, media generation) through one interface.
 
 This repo is the distribution package. It works with Claude Code, Cursor, Codex, Grok Build, Kimi Code, GitHub Copilot CLI, and VS Code.
 
