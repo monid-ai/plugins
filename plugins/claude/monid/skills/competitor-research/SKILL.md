@@ -22,12 +22,16 @@ agreement, run.
    company's own page has no prices.
 3. **Read them.** `tinyfish /free/fetch` takes up to 10 URLs per call:
    `{"urls": [...], "purpose": "Compare pricing and features"}`. Check each
-   result's `title` and `final_url`. A price table filled in by JavaScript
-   can come back empty; then say "not shown on the page" instead of
-   guessing.
+   result's `title` and `final_url`. A pricing hub with no numbers usually
+   links to per-product pricing pages: fetch it with `"links": true` and
+   read the product page that matches the user's question. A price table
+   filled in by JavaScript can come back empty; then say "not shown on the
+   page" instead of guessing.
 4. **Build the table.** One row per company, one column per attribute, a
    source link per row. Note monthly vs annual billing and the currency.
-   Mark anything inferred, and leave a cell blank rather than invent it.
+   When one page shows two values (usually monthly vs annual billing),
+   give both and say which is which. Mark anything inferred, and leave a
+   cell blank rather than invent it.
 5. **Summarize.** Three to five lines on what differs: cheapest entry
    point, most generous free tier, who each one targets.
 

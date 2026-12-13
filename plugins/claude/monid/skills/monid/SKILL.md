@@ -22,6 +22,18 @@ for the capability:
 | academic papers, citations, PDFs | "web search" (`domain_type: research_paper`) | `tinyfish /free/search` |
 | the full text of pages (up to 10 URLs) | "fetch a web page" | `tinyfish /free/fetch` |
 
+Search is a GET: put its fields in `input.queryParams`. Fetch is a POST:
+put its fields in `input.body`. For example:
+
+```json
+{"provider": "tinyfish", "endpoint": "/free/search", "maxCost": 0,
+ "idempotencyKey": "<new key>",
+ "input": {"queryParams": {"query": "acme pricing", "include_domains": "acme.com"}}}
+{"provider": "tinyfish", "endpoint": "/free/fetch", "maxCost": 0,
+ "idempotencyKey": "<new key>",
+ "input": {"body": {"urls": ["https://acme.com/pricing"]}}}
+```
+
 Search returns snippets only. To read a result, fetch its URL. Searching
 gives better results with `purpose` (the goal behind the query) and with
 `include_domains` when the user names a site.

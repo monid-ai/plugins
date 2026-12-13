@@ -14,12 +14,21 @@ skill covers the connector flow: inspect, price, the user's agreement, run.
    question. If the user gave URLs, skip to step 3 with those.
 2. **Search.** `tinyfish /free/search`, query parameters
    `{"query": "...", "purpose": "<the user's goal>"}`. Add
-   `include_domains` when the user names a site, and `recency_minutes` or
-   `after_date` when only recent pages count.
+   `include_domains` with the official domain when the question is about a
+   specific product or organization (otherwise forums and reposts crowd
+   the results), and `recency_minutes` or `after_date` when only recent
+   pages count. For "the latest" version or release, first find which
+   stable version is current (search the project's releases or changelog
+   page; skip canary, beta and RC tags unless asked), then read that
+   version's announcement or upgrade guide. A raw release page is often a
+   long commit list.
 3. **Read.** Pick the 2 to 5 most relevant results, preferring the primary
    source (the company's own page, the official docs, the original
-   announcement). Fetch them in one `tinyfish /free/fetch` call:
-   `{"urls": [...], "purpose": "..."}`.
+   announcement). Fetch them with `tinyfish /free/fetch`:
+   `{"urls": [...], "purpose": "..."}`. Docs, guides and release pages
+   can be tens of KB each, so fetch them one at a time with
+   `include_selectors` such as `["main"]` or `["article"]`; batch only
+   short pages.
 4. **Check.** For each result, confirm `title` and `final_url` match the page
    asked for; a bot-check page or a different article can come back without
    an error. A URL in `errors[]` is unread, not empty. A table a page fills

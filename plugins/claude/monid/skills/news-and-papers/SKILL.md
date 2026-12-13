@@ -14,7 +14,12 @@ agreement, run. Both modes use `tinyfish /free/search`.
    window: `recency_minutes` (1440 for the last day, 10080 for the last
    week) or `after_date` / `before_date` (YYYY-MM-DD). The two cannot be
    combined.
-2. Group results by story. Prefer the original report over rewrites.
+2. Group results by story. Prefer the original report and official
+   sources (the regulator, the company, established publishers) over
+   aggregators, rewrites and social posts. Dates: use the result's
+   `date`; turn relative dates ("2 days ago") into a calendar date from
+   today's date; when a fetched page shows a different date, give the
+   page's own publication date and say they differ.
 3. Fetch the 2 to 4 key articles with `tinyfish /free/fetch` when the
    snippet is not enough.
 4. Brief: one line per story with publisher, date and link, newest first.
@@ -25,10 +30,16 @@ agreement, run. Both modes use `tinyfish /free/search`.
 1. Search with `{"query": "...", "domain_type": "research_paper"}`. Narrow
    with `pub_year_min` / `pub_year_max`; date windows are not supported for
    papers.
-2. Results carry authors, venue, year, `cited_by_count` and `pdf_url`. Sort
-   as the user asks (most cited, newest).
+2. Results carry authors, venue, year, `cited_by_count` and `pdf_url`.
+   Search ranks by relevance and has no sort, 10 results per page. For
+   "most cited" or "newest", run 2 or 3 phrasings of the query (and
+   `page: 1` if needed), merge and de-duplicate by title, then sort. In
+   the answer, say the ranking covers the papers found (how many, from
+   which searches), not the whole field. Add year filters only when the
+   user asks for a time range.
 3. To summarize a paper, fetch its `pdf_url` or landing page with
-   `tinyfish /free/fetch` (PDFs are supported).
+   `tinyfish /free/fetch` (PDFs are supported; a PDF comes back without
+   title or authors, so take those from the search result).
 4. List title, authors, year, venue, citations and link. Never invent a
    paper, author or citation count.
 
