@@ -1,13 +1,34 @@
 ---
 name: monid
-description: Live web data through the Monid connector — web search and the text of web pages. Use when a task needs current web results or the text of a page; find the endpoint with monid_discover, check its input and price with monid_inspect, tell the user the price, and run it with monid_run only after they agree.
+description: Live web data through the Monid connector — search the web, news and research papers, and read web pages as clean text. Use when a task needs current information from the internet: prices and plans, docs and release notes, news, papers, company or product pages, or the text of a URL the user gives. Covers finding the endpoint, checking its price, getting the user's agreement, and running it.
 ---
 
 # Monid
 
 Monid is connected as an MCP connector. Use its tools; there is nothing to
 install and no API key to ask for. This connector offers a reviewed set of
-read-only data endpoints: today, web search and the text of web pages.
+read-only data endpoints: web search (web, news and research papers) and
+reading web pages.
+
+## Picking the endpoint
+
+`monid_discover` matches what an endpoint does, not the user's task. Search
+for the capability:
+
+| the task needs | discover query | endpoint (free tier first) |
+|---|---|---|
+| search results, links, snippets | "web search" | `tinyfish /free/search` |
+| recent news with publisher and date | "web search" (`domain_type: news`) | `tinyfish /free/search` |
+| academic papers, citations, PDFs | "web search" (`domain_type: research_paper`) | `tinyfish /free/search` |
+| the full text of pages (up to 10 URLs) | "fetch a web page" | `tinyfish /free/fetch` |
+
+Search returns snippets only. To read a result, fetch its URL. Searching
+gives better results with `purpose` (the goal behind the query) and with
+`include_domains` when the user names a site.
+
+Hints in a response may mention endpoints this connector does not offer. If
+`monid_discover` does not return an endpoint, it is not available here; do
+not keep searching for it.
 
 | tool | use it for |
 |---|---|
@@ -30,7 +51,9 @@ read-only data endpoints: today, web search and the text of web pages.
 3. Work out this run's total: the price per call, or for page fetches the
    price per URL × the number of URLs. The charge is at most what
    `monid_inspect` shows for that input, never higher.
-4. Tell the user what will run and its total.
+4. Tell the user what will run and its total. For a task that needs several
+   runs, list them together with their combined total, so the user can agree
+   once. Free-tier runs total $0; say so.
 5. **Wait for the user to agree. If they decline, do not run anything.**
 6. Call `monid_run` with `maxCost` set to the total the user agreed to and a
    new `idempotencyKey`. If the call times out or the answer never arrives,
