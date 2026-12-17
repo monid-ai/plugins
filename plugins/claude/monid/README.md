@@ -66,7 +66,7 @@ You choose the Monid workspace during sign-in. No API key is needed.
 ## Support
 
 - Website: https://monid.ai
-- Docs: https://docs.monid.ai
+- Docs: https://monid.ai/docs
 - Support: support@monid.ai
 - Privacy: https://monid.ai/legal/privacy
 - Terms: https://monid.ai/legal/terms
