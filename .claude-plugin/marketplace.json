@@ -10,7 +10,7 @@
     {
       "name": "monid",
       "source": "./plugins/monid",
-      "description": "4,500+ data and AI tools from 110+ providers in one MCP server: web scraping, search results, people and company enrichment, Reddit, TikTok and YouTube data, SEO, and media generation. No API keys to manage: pay per call from one balance, with free tiers on some endpoints. Falls back to the Monid CLI when a shell is available.",
+      "description": "4,500+ data and AI tools from 110+ providers in one MCP server: web scraping, search results, people and company enrichment, Reddit, TikTok and YouTube data, SEO, and media generation. No third-party API keys needed: pay per call from one Monid balance, with a limited free daily quota for Reddit, TikTok and YouTube search, comments and transcripts. Falls back to the Monid CLI when a shell is available.",
       "version": "1.1.2",
       "author": {
         "name": "Monid",

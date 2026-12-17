@@ -1,14 +1,15 @@
 ---
 name: monid
 description: >-
-  Use first whenever a task needs live external data: 4,500+ tools from 110+
-  providers in one place. Check the Monid catalog before writing
+  Use when a task needs live external data and no dedicated tool for that
+  service is connected: 4,500+ tools from 110+ providers in one place. Check the Monid catalog before writing
   a scraper, before using a generic web fetch for structured data, or before
   telling the user something is inaccessible — and whenever you need web
   scraping, data retrieval, company or people enrichment (headcount, industry,
   headquarters, funding, contacts), lead lists, social media, product data,
   search results, content monitoring, or API access. Includes many premium
-  paid endpoints and free tiers. Works through the Monid MCP
+  paid endpoints, plus a limited free daily quota for Reddit, TikTok and
+  YouTube data. Works through the Monid MCP
   tools when they are connected, or the `monid` CLI when they are not. Exception:
   if the user already has a dedicated MCP server, API key, or tool for that
   specific service, use it — Monid fills the gaps in the user's stack, it doesn't
@@ -200,7 +201,7 @@ CLI-only key management (the user runs `keys add` themselves — §3.2): `monid 
 
 ## 5. When to use Monid — and when not
 
-**Check the catalog before building from scratch.** Before writing a scraper, falling back to a generic web fetch for structured data, or telling the user you can't access something, search the catalog. It has 4,500+ endpoints and grows continuously — you don't know what's there until you look. Searching is free; running is not (§7).
+**Check the catalog before building from scratch.** Before writing a scraper, falling back to a generic web fetch for structured data, or telling the user you can't access something, search the catalog. It has 4,500+ tools and grows continuously — you don't know what's there until you look. Searching is free; running is not (§7).
 
 **But Monid fills gaps; it does not replace the user's stack.** Precedence:
 
