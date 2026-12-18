@@ -1,25 +1,52 @@
 # Monid for Claude
 
-Live web data through one Monid account: web search and the text of web
-pages, from Claude, Claude Desktop and Claude Code.
+Live web research in Claude, Claude Desktop, Cowork and Claude Code. Search
+the live web, news and research papers, and read any public page as clean
+text, with the source of every fact. Results are fetched at the time you
+ask, so prices, docs and news are current.
+
+## Try it
+
+- "Compare the pricing plans of Firecrawl, Apify and Bright Data in a table,
+  with a link to each pricing page."
+- "What changed in the latest Next.js release? Read the release notes and
+  summarize the breaking changes."
+- "Find this week's news about EU AI Act enforcement and give me a short
+  brief with sources."
+- "Find recent research papers on retrieval-augmented generation evaluation
+  and list the five most cited, with links to the PDFs."
+- "Read these three competitor landing pages and tell me how each one
+  positions itself."
 
 ## What it does
 
-The plugin connects Claude to the Monid MCP connector at
-`https://mcp.monid.ai/claude/v1` and adds a skill that guides the flow:
+The plugin connects Claude to the Monid connector at
+`https://mcp.monid.ai/claude/v1` and adds four skills:
 
-1. find an endpoint for the task,
-2. read its input and what it costs,
-3. tell you the total and wait for you to agree,
-4. run it and report the result.
+| skill | what it is for |
+|---|---|
+| `monid` | how Claude finds an endpoint, checks its price, asks you, and runs it |
+| `web-research` | answer a question from current web sources, with citations |
+| `competitor-research` | compare companies' pricing, plans and positioning from their own pages |
+| `news-and-papers` | recent news briefs and academic paper searches |
 
-The connector offers a reviewed set of read-only data endpoints. Each run is
-charged to your Monid workspace, at most the amount shown before it runs.
+The connector offers a reviewed set of read-only data endpoints: web search
+(web, news and research papers) and reading web pages. Nothing is posted,
+bought or changed on any website.
+
+## Price
+
+Search and page reading each have a free daily quota per workspace. Past the
+quota, a run is charged to your Monid workspace balance. Claude tells you
+the price first and runs only after you agree, with each run capped at the
+price agreed for it. A page fetch is priced per page read, so a page that
+fails to load is not charged.
 
 ## Data it sends
 
-The plugin runs no code on your computer. When Claude uses it, Claude sends
-these to Monid at `https://mcp.monid.ai/claude/v1`:
+The plugin runs no code on your computer and contains no scripts. When
+Claude uses it, Claude sends these to Monid at
+`https://mcp.monid.ai/claude/v1`:
 
 - what you asked for: a search query, or the addresses of the web pages to
   read;

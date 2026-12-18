@@ -1,21 +1,31 @@
 {
   "name": "monid",
-  "version": "2.5.1",
-  "description": "Live web data through one Monid account: web search and the text of web pages. Find an endpoint, see what it costs, and run it after you agree.",
+  "displayName": "Monid",
+  "version": "2.6.0",
+  "description": "Live web research in Claude: search the web, news and research papers, and read any page as clean text, with sources. Free daily quota; a paid run starts only after you agree to its price.",
   "author": {
     "name": "Monid",
     "url": "https://monid.ai"
   },
   "homepage": "https://monid.ai",
+  "documentationUrl": "https://monid.ai/docs",
   "privacyPolicyUrl": "https://monid.ai/legal/privacy",
+  "termsOfServiceUrl": "https://monid.ai/legal/terms",
   "repository": "https://github.com/monid-ai/plugins",
   "license": "MIT",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
-    "monid",
-    "data",
-    "search",
-    "web",
-    "mcp"
+    "web search",
+    "web research",
+    "read web pages",
+    "web scraping",
+    "news search",
+    "research papers",
+    "competitor research",
+    "pricing research",
+    "market research",
+    "citations",
+    "markdown",
+    "monid"
   ]
 }
