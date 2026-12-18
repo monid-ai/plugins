@@ -67,8 +67,9 @@ not keep searching for it.
    runs, list them together with their combined total, so the user can agree
    once. Free-tier runs total $0; say so.
 5. **Wait for the user to agree. If they decline, do not run anything.**
-6. Call `monid_run` with `maxCost` set to the total the user agreed to and a
-   new `idempotencyKey`. If the call times out or the answer never arrives,
+6. Call `monid_run` with `maxCost` set to the price agreed for **that run**
+   (never the whole plan's total, so one run cannot use up the budget of the
+   others) and a new `idempotencyKey`. If the call times out or the answer never arrives,
    retry with the **same** `idempotencyKey` so the run is not started or
    charged twice. Use a new key for any new run.
 7. If the result is `RUNNING`, poll `monid_get_run` every few seconds until it

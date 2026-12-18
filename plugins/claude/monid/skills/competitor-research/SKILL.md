@@ -1,6 +1,6 @@
 ---
 name: competitor-research
-description: Builds a side-by-side comparison of companies or products - pricing plans, free tiers, limits, key features and positioning - from their own websites, read live through the Monid connector, with a link for every cell. Use for "compare X, Y and Z", "competitor analysis", "pricing comparison", "alternatives to X", or "how does X position itself".
+description: Builds a side-by-side comparison of companies or products - pricing plans, free tiers, limits, key features and positioning - from their own websites, read live through the Monid connector, with a source link for every fact. Use for "compare X, Y and Z", "competitor analysis", "pricing comparison", "alternatives to X", or "how does X position itself".
 ---
 
 # Competitor research
@@ -25,10 +25,13 @@ agreement, run.
    result's `title` and `final_url`. A pricing hub with no numbers usually
    links to per-product pricing pages: fetch it with `"links": true` and
    read the product page that matches the user's question. A price table
-   filled in by JavaScript can come back empty; then say "not shown on the
-   page" instead of guessing.
-4. **Build the table.** One row per company, one column per attribute, a
-   source link per row. Note monthly vs annual billing and the currency.
+   filled in by JavaScript can come back empty; then say the fetched text
+   did not include it (the page may load it with JavaScript), link the page
+   so the user can check, and never guess.
+4. **Build the table.** One row per company, one column per attribute.
+   Give each row its source link; when a cell comes from a different page
+   than the rest of its row (a feature from the docs, a price from the
+   pricing page), put that page's link in the cell. Note monthly vs annual billing and the currency.
    When one page shows two values (usually monthly vs annual billing),
    give both and say which is which. Mark anything inferred, and leave a
    cell blank rather than invent it.

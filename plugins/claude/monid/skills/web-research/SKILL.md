@@ -22,8 +22,9 @@ skill covers the connector flow: inspect, price, the user's agreement, run.
    page; skip canary, beta and RC tags unless asked), then read that
    version's announcement or upgrade guide. A raw release page is often a
    long commit list.
-3. **Read.** Pick the 2 to 5 most relevant results, preferring the primary
-   source (the company's own page, the official docs, the original
+3. **Read.** If the user gave URLs, read every one of them (up to 10 per
+   fetch call; use more calls for more). Otherwise pick the 2 to 5 most
+   relevant results, preferring the primary source (the company's own page, the official docs, the original
    announcement). Fetch them with `tinyfish /free/fetch`:
    `{"urls": [...], "purpose": "..."}`. Docs, guides and release pages
    can be tens of KB each, so fetch them one at a time with
@@ -31,7 +32,10 @@ skill covers the connector flow: inspect, price, the user's agreement, run.
    short pages.
 4. **Check.** For each result, confirm `title` and `final_url` match the page
    asked for; a bot-check page or a different article can come back without
-   an error. A URL in `errors[]` is unread, not empty. A table a page fills
+   an error. A URL in `errors[]` is unread, not empty. If its error is
+   `selector_not_matched`, no part of the page came back: fetch that URL
+   again without `include_selectors` (or with another selector) and count
+   it as read only once text returns. A table a page fills
    in with JavaScript can come back empty; say so rather than reporting no
    data.
 5. **Answer.** Lead with the answer. Put the source link after each fact.

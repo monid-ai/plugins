@@ -38,8 +38,9 @@ bought or changed on any website.
 
 Search and page reading each have a free daily quota per workspace. Past the
 quota, a run is charged to your Monid workspace balance. Claude tells you
-the price first and runs only after you agree; the charge is never more than
-that amount.
+the price first and runs only after you agree, with each run capped at the
+price agreed for it. A page fetch is priced per page read, so a page that
+fails to load is not charged.
 
 ## Data it sends
 

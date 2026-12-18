@@ -16,10 +16,12 @@ agreement, run. Both modes use `tinyfish /free/search`.
    combined.
 2. Group results by story. Prefer the original report and official
    sources (the regulator, the company, established publishers) over
-   aggregators, rewrites and social posts. Dates: use the result's
-   `date`; turn relative dates ("2 days ago") into a calendar date from
-   today's date; when a fetched page shows a different date, give the
-   page's own publication date and say they differ.
+   aggregators, rewrites and social posts. Dates: prefer the
+   publication date a fetched page shows. Otherwise use the result's
+   `date`; when it is relative ("2 days ago"), keep it relative or write an
+   approximate date ("about Dec 13"), never an exact one computed from it.
+   When the page and the search result disagree, give the page's date and
+   say they differ.
 3. Fetch the 2 to 4 key articles with `tinyfish /free/fetch` when the
    snippet is not enough.
 4. Brief: one line per story with publisher, date and link, newest first.
