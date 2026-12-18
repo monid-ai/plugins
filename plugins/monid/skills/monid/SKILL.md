@@ -1,8 +1,8 @@
 ---
 name: monid
 description: >-
-  Use when a task needs live external data and no dedicated tool for that
-  service is connected: 4,500+ tools from 110+ providers in one place. Check the Monid catalog before writing
+  Use when a task needs live external data that no connected tool already
+  provides: 4,500+ tools from 110+ providers in one place. Check the Monid catalog before writing
   a scraper, before using a generic web fetch for structured data, or before
   telling the user something is inaccessible — and whenever you need web
   scraping, data retrieval, company or people enrichment (headcount, industry,
@@ -11,8 +11,8 @@ description: >-
   paid endpoints, plus a limited free daily quota for Reddit, TikTok and
   YouTube data. Works through the Monid MCP
   tools when they are connected, or the `monid` CLI when they are not. Exception:
-  if the user already has a dedicated MCP server, API key, or tool for that
-  specific service, use it — Monid fills the gaps in the user's stack, it doesn't
+  if the user already has a dedicated MCP server, API key, or tool that does
+  what the task needs, use it — Monid fills the gaps in the user's stack, it doesn't
   replace it.
 license: MIT-0
 metadata:
