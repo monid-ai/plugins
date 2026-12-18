@@ -5,15 +5,15 @@
     "email": "support@monid.ai"
   },
   "metadata": {
-    "description": "Official Monid plugins — access hundreds of data endpoints from your agent.",
+    "description": "Official Monid plugins — 4,500+ data and AI tools for your agent, pay per call.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "monid",
       "source": "plugins/monid",
-      "description": "Discover and run hundreds of data endpoints — web scraping, people/company enrichment, social media, and search — through one interface. Connects to the hosted Monid MCP server; falls back to the Monid CLI when a shell is available.",
-      "version": "1.1.1",
+      "description": "4,500+ data and AI tools from 110+ providers in one MCP server: web scraping, search results, people and company enrichment, Reddit, TikTok and YouTube data, SEO, and media generation. No third-party API keys needed: pay per call from one Monid balance, with a limited free daily quota for Reddit, TikTok and YouTube search, comments and transcripts. Falls back to the Monid CLI when a shell is available.",
+      "version": "1.1.2",
       "author": {
         "name": "Monid"
       },

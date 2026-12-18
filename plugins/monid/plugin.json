@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "monid",
-  "version": "1.1.1",
-  "description": "Discover and run hundreds of data endpoints — web scraping, people/company enrichment, social media, and search — through one interface. Connects to the hosted Monid MCP server; falls back to the Monid CLI when a shell is available.",
+  "version": "1.1.2",
+  "description": "4,500+ data and AI tools from 110+ providers in one MCP server: web scraping, search results, people and company enrichment, Reddit, TikTok and YouTube data, SEO, and media generation. No third-party API keys needed: pay per call from one Monid balance, with a limited free daily quota for Reddit, TikTok and YouTube search, comments and transcripts. Falls back to the Monid CLI when a shell is available.",
   "author": {
     "name": "Monid",
     "url": "https://monid.ai"
